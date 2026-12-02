@@ -35,14 +35,13 @@ sampleinfo$Group <- factor(sampleinfo$Group)
 if (anyNA(sampleinfo$Group)) stop("Group values cannot be missing.")
 if (!all(c(numerator, denominator) %in% levels(sampleinfo$Group))) stop("NUMERATOR and DENOMINATOR must match Group levels.")
 
-# Filter features using the maximum normalized count, as in the supplied analysis
+# Fit DESeq2 using all features first, then filter by the maximum normalized count
 dds <- DESeqDataSetFromMatrix(countData = countdata, colData = sampleinfo, design = ~ Group)
-dds <- estimateSizeFactors(dds)
+dds <- DESeq(dds, parallel = FALSE)
 normalized_counts_all <- counts(dds, normalized = TRUE)
 keep <- apply(normalized_counts_all, 1, max, na.rm = TRUE) >= 5
 if (!any(keep)) stop("No features remain after filtering (maximum normalized count >= 5).")
 dds <- dds[keep, ]
-dds <- DESeq(dds, parallel = FALSE)
 
 normalized_counts <- counts(dds, normalized = TRUE)
 write.table(normalized_counts, file = paste0(prefix, "_normalized_counts.txt"), sep = "\t", quote = FALSE, col.names = NA)
