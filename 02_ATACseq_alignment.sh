@@ -46,7 +46,7 @@ while IFS=$'\t' read -r SAMPLE_ID READ1 READ2; do
   samtools index -@ "$THREADS" "$DEDUP_BAM"
 
   # MACS2 parameters retained from the supplied analysis commands; verify BAM/BAMPE mode against the original run
-  macs2 callpeak -t "$DEDUP_BAM" -n "$SAMPLE_ID" -g "$GENOME_SIZE" -q 0.01 -B --SPMR --nomodel --shift -100 --extsize 200 --outdir "$PEAK_DIR"
+  macs2 callpeak -t "$DEDUP_BAM" -n "$SAMPLE_ID" -g "$GENOME_SIZE" -q 0.05 -B --SPMR --nomodel --shift -100 --extsize 200 --outdir "$PEAK_DIR"
   [[ -s "$PEAK" ]] || { echo "ERROR: MACS2 narrowPeak file not found: $PEAK" >&2; exit 1; }
   awk 'BEGIN{OFS="\t"} {print $1,$2,$3}' "$PEAK" | sort -k1,1 -k2,2n > "$PEAK_BED"
 
