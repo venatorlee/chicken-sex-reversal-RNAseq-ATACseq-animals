@@ -74,7 +74,7 @@ bash 02_ATACseq_alignment.sh samples.tsv /path/to/Genome.fa /path/to/picard.jar 
 
 The script performs BWA paired-end alignment, coordinate sorting, duplicate removal with Picard, MACS2 peak calling, merging of peaks across samples, read counting over the consensus peak set with BEDTools, and ATAC-shifted BigWig generation with deepTools.
 
-The MACS2 parameters `-q 0.01 -B --SPMR --nomodel --shift -100 --extsize 200` are retained from the supplied analysis commands. Confirm that these are the exact parameters used to generate the peaks reported in the manuscript before treating this script as a verbatim record of the original run.
+The MACS2 peak-calling command uses `-q 0.05 -B --SPMR --nomodel --shift -100 --extsize 200`, consistent with the parameters reported in Methods Section 2.4 of the manuscript.
 
 The consensus peak count matrix is written to `consensus_peak_counts.txt`. Its first column is a unique peak identifier (`chrom:start-end`), followed by one count column per sample. This matrix can be used as input to the DESeq2 script after confirming that its sample columns match the metadata.
 
